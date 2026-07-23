@@ -9,8 +9,15 @@ const sslConfig = process.env.DATABASE_URL
   ? { rejectUnauthorized: false }
   : false;
 
+// Strip sslmode from the connection string — the pg library in newer versions
+// treats sslmode=require as verify-full, which rejects Aiven's self-signed certs.
+// We handle SSL ourselves via the ssl config object above.
+const connectionString = (process.env.DATABASE_URL || '')
+  .replace(/[?&]sslmode=[^&]*/g, '')
+  .replace(/\?$/, '');
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString,
   ssl: sslConfig,
 });
 

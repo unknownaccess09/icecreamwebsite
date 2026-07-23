@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   Scoop & Smile — Global Styles
+   ============================================= */
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #FFF8F0 0%, #FFD6E8 30%, #C8F4E7 70%, #FFF8F0 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #4A2D1A;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFD6E8, #C8F4E7);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFB8D4, #A3E8D6);
+}
+
+/* Selection styling */
+::selection {
+  background: #FFD6E8;
+  color: #4A2D1A;
+}
+
+/* =============================================
+   Custom Component Styles
+   ============================================= */
+
+@layer components {
+  /* Glass-style card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md rounded-2xl shadow-soft;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* Fancy input styling */
+  .fancy-input {
+    @apply w-full px-4 py-3 rounded-2xl border-2 border-pastel-pink/40 bg-white/80
+           font-body text-chocolate-dark placeholder-chocolate/40
+           transition-all duration-300 ease-out
+           focus:outline-none focus:border-cherry/50 focus:ring-4 focus:ring-cherry/10
+           focus:bg-white focus:shadow-soft;
+  }
+
+  .fancy-input:hover {
+    @apply border-pastel-pink/60 bg-white/90;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-8 py-3.5 rounded-2xl
+           bg-gradient-to-r from-cherry to-cherry-dark
+           text-white font-heading font-semibold text-lg
+           shadow-glow-cherry
+           transition-all duration-300 ease-out
+           hover:shadow-xl hover:scale-105 hover:-translate-y-0.5
+           active:scale-95 active:shadow-soft
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
+           disabled:hover:translate-y-0 disabled:hover:shadow-glow-cherry;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-2xl
+           bg-white/60 backdrop-blur-sm
+           text-chocolate font-heading font-semibold
+           border-2 border-pastel-pink/40
+           transition-all duration-300 ease-out
+           hover:bg-white/80 hover:border-cherry/30 hover:shadow-soft
+           active:scale-95;
+  }
+
+  /* Select dropdown */
+  .fancy-select {
+    @apply w-full px-4 py-3 rounded-2xl border-2 border-pastel-pink/40 bg-white/80
+           font-body text-chocolate-dark
+           transition-all duration-300 ease-out appearance-none cursor-pointer
+           focus:outline-none focus:border-cherry/50 focus:ring-4 focus:ring-cherry/10
+           focus:bg-white focus:shadow-soft;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236B4226' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+
+  .fancy-select:hover {
+    @apply border-pastel-pink/60 bg-white/90;
+  }
+
+  /* Textarea */
+  .fancy-textarea {
+    @apply w-full px-4 py-3 rounded-2xl border-2 border-pastel-pink/40 bg-white/80
+           font-body text-chocolate-dark placeholder-chocolate/40
+           transition-all duration-300 ease-out resize-none
+           focus:outline-none focus:border-cherry/50 focus:ring-4 focus:ring-cherry/10
+           focus:bg-white focus:shadow-soft;
+    min-height: 120px;
+  }
+
+  .fancy-textarea:hover {
+    @apply border-pastel-pink/60 bg-white/90;
+  }
+}
+
+/* =============================================
+   Decorative Background Blobs
+   ============================================= */
+
+.blob-bg::before,
+.blob-bg::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.3;
+  filter: blur(60px);
+}
+
+.blob-bg::before {
+  width: 400px;
+  height: 400px;
+  background: #FFD6E8;
+  top: -100px;
+  right: -100px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.blob-bg::after {
+  width: 350px;
+  height: 350px;
+  background: #C8F4E7;
+  bottom: -80px;
+  left: -80px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+/* =============================================
+   Spinner
+   ============================================= */
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =============================================
+   Star rating hover glow
+   ============================================= */
+
+.star-glow {
+  filter: drop-shadow(0 0 6px rgba(255, 183, 77, 0.4));
+}
+
+/* =============================================
+   Smooth scroll
+   ============================================= */
+
+html {
+  scroll-behavior: smooth;
+}

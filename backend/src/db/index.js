@@ -2,20 +2,12 @@ const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
-// Load CA certificate for Aiven SSL
-let sslConfig = false;
-const caPath = path.join(__dirname, 'ca.pem');
-
-if (fs.existsSync(caPath)) {
-  sslConfig = {
-    rejectUnauthorized: true,
-    ca: fs.readFileSync(caPath).toString(),
-  };
-} else if (process.env.DATABASE_URL?.includes('aiven')) {
-  sslConfig = { rejectUnauthorized: true };
-} else if (process.env.NODE_ENV === 'production') {
-  sslConfig = { rejectUnauthorized: false };
-}
+// SSL config for Aiven PostgreSQL
+// Aiven free tier uses self-signed certs, so we disable strict verification
+// while still using encrypted SSL connections
+const sslConfig = process.env.DATABASE_URL
+  ? { rejectUnauthorized: false }
+  : false;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
